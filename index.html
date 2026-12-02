@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerdeRecomienda</title>
+<style>
+:root {
+  --negro: #000;
+  --blanco: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+.encabezado {
+  text-align: center;
+  padding: 40px 20px 10px 20px;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.subtitulo {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+}
+
+.contenedor {
+  max-width: 970px;
+  margin: 30px auto 60px auto;
+  padding: 0 20px;
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--negro);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.tarjeta h2 {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.tarjeta h3 {
+  margin: 20px 0 8px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.instrucciones {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+}
+
+.campo {
+  margin-bottom: 12px;
+}
+
+.campo-indentado {
+  margin-left: 24px;
+}
+
+label,
+.etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.etiqueta {
+  font-weight: bold;
+}
+
+input[type='text'],
+select {
+  width: 100%;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--negro);
+  background: var(--blanco);
+  border: 1px solid var(--negro);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--negro);
+  margin: 0 6px 0 0;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.opcion label,
+legend label {
+  display: inline;
+  margin: 0;
+  font-size: 14px;
+}
+
+fieldset.grupo {
+  border: 1px solid var(--negro);
+  border-radius: 0;
+  padding: 12px;
+  margin: 0 0 16px 0;
+}
+
+legend {
+  padding: 0 6px;
+}
+
+.fila-ruta {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.fila-ruta input[type='text'] {
+  flex: 1;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fila-botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.boton {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 12px 20px;
+  color: var(--blanco);
+  background: var(--negro);
+  border: 1px solid var(--negro);
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  color: var(--negro);
+  background: var(--blanco);
+  border: 1px solid var(--negro);
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  color: var(--negro);
+  -webkit-text-fill-color: var(--negro);
+  opacity: 1;
+  background: var(--blanco);
+  border: 1px dashed var(--negro);
+  cursor: not-allowed;
+}
+
+.deshabilitado {
+  text-decoration: line-through;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--negro);
+  outline-offset: 2px;
+}
+
+.estado {
+  margin: 12px 0;
+  font-weight: bold;
+}
+
+.panel-errores {
+  border: 3px solid var(--negro);
+  background: var(--blanco);
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+.panel-avisos {
+  border: 1px dashed var(--negro);
+  background: var(--blanco);
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+.panel-errores p,
+.panel-avisos p {
+  margin: 0 0 6px 0;
+  font-weight: bold;
+}
+
+.panel-errores ul,
+.panel-avisos ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.campo-error {
+  border: 3px solid var(--negro) !important;
+}
+
+.marca-revisar {
+  display: block;
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+.contenedor-tabla {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.desplazable {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid var(--negro);
+  padding: 6px 10px;
+  height: 33px;
+  text-align: center;
+  font-size: 14px;
+}
+
+thead th,
+tbody th {
+  background: var(--negro);
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+td select {
+  width: auto;
+  min-width: 120px;
+}
+
+.tabla-resumen td:first-child {
+  font-weight: bold;
+  width: 40%;
+}
+
+.matriz .diagonal {
+  background: var(--negro);
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.matriz .total {
+  font-weight: bold;
+}
+
+.matriz .lateral {
+  writing-mode: vertical-rl;
+}
+
+table + table {
+  margin-top: 12px;
+}
+
+.fila-total td,
+.fila-total th {
+  font-weight: bold;
+}
+
+tr.fallo td {
+  border: 3px solid var(--negro);
+  font-weight: bold;
+}
+
+.recuadro-accuracy {
+  border: 1px solid var(--negro);
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.aviso-texto {
+  font-weight: bold;
+  border: 1px dashed var(--negro);
+  padding: 10px 14px;
+}
+
+#accuracy-rondas p {
+  margin: 8px 0 0 0;
+}
+
+@media (max-width: 700px) {
+  .cuadricula {
+    grid-template-columns: 1fr;
+  }
+
+  .fila-ruta {
+    flex-direction: column;
+  }
+}
+
+img.foto {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--negro);
+}
+
+.sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 2px;
+  overflow: hidden;
+  font-size: 11px;
+  border: 1px dashed var(--negro);
+}
+
+.boton.activo {
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+td .boton {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header class="encabezado">
+  <h1>VerdeRecomienda</h1>
+  <p class="subtitulo">Sistema de apoyo a la decisión usando el método de similitud del coseno ajustado</p>
+</header>
+
+<main class="contenedor">
+
+  <section class="tarjeta" id="menu-tarjeta" hidden>
+    <p class="instrucciones">Elige una pantalla.</p>
+    <div class="fila-botones" id="menu">
+      <button type="button" class="boton" data-pantalla="catalogo">Catálogo</button>
+      <button type="button" class="boton" data-pantalla="recomendaciones">Recomendaciones</button>
+      <button type="button" class="boton" data-pantalla="perfil">Mi perfil</button>
+      <button type="button" class="boton" data-pantalla="metodo">Cómo recomendamos</button>
+      <button type="button" class="boton" data-pantalla="acerca">Acerca de</button>
+    </div>
+  </section>
+
+  <div id="pantalla-registro">
+    <section class="tarjeta">
+      <h2>1. Crear usuario</h2>
+      <p class="instrucciones">Escribe tu nombre y elige al menos 2 categorías favoritas. Así recibes recomendaciones desde el primer momento.</p>
+      <div class="campo">
+        <label for="campo-nombre">Nombre</label>
+        <input type="text" id="campo-nombre" maxlength="30" autocomplete="off">
+      </div>
+      <fieldset class="grupo">
+        <legend>Categorías favoritas</legend>
+        <div id="lista-categorias"></div>
+      </fieldset>
+      <div id="errores-registro" class="panel-errores" hidden></div>
+      <div class="fila-botones">
+        <button type="button" class="boton" id="boton-entrar">Entrar</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="pantalla-catalogo" hidden>
+    <section class="tarjeta">
+      <h2>1. Filtro</h2>
+      <p class="instrucciones">Elige una categoría para ver solo las plantas que pertenecen a ella.</p>
+      <div class="campo">
+        <label for="filtro-categoria">Categoría</label>
+        <select id="filtro-categoria"></select>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <h2>2. Plantas</h2>
+      <p class="instrucciones">Ver guarda un 3 si la planta no tiene calificación. Comprar guarda un 4 si no tiene calificación o si era menor. Calificar guarda el valor elegido.</p>
+      <div id="tabla-catalogo"></div>
+    </section>
+  </div>
+
+  <div id="pantalla-recomendaciones" hidden>
+    <section class="tarjeta">
+      <h2>1. Recomendaciones para ti</h2>
+      <p class="instrucciones">Estas son las 10 plantas que te recomendamos. Cambian cada vez que ves, compras o calificas una planta.</p>
+      <div id="tabla-recomendaciones"></div>
+    </section>
+  </div>
+
+  <div id="pantalla-perfil" hidden>
+    <section class="tarjeta">
+      <h2>1. Datos del usuario</h2>
+      <p class="instrucciones">Información con la que te registraste.</p>
+      <div id="tabla-datos"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>2. Historial de interacciones</h2>
+      <p class="instrucciones">Acciones que has hecho, de la más reciente a la más antigua.</p>
+      <div id="tabla-historial"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>3. Plantas calificadas</h2>
+      <p class="instrucciones">Plantas que ya tienen una calificación tuya.</p>
+      <div id="tabla-calificadas"></div>
+    </section>
+  </div>
+
+  <div id="pantalla-metodo" hidden>
+    <section class="tarjeta">
+      <h2>1. Método usado</h2>
+      <p class="instrucciones">Buscamos personas que califican las plantas de forma parecida a ti y usamos lo que a ellas les gustó.</p>
+      <p class="instrucciones">Primero se calcula el promedio de cada persona. Cada calificación se ajusta restando ese promedio, así se ve si la planta le gustó más o menos que de costumbre.</p>
+      <p class="instrucciones">La similitud entre tú y otra persona es el coseno de las calificaciones ajustadas de las plantas que ambos calificaron. Se necesitan al menos 3 plantas en común. Solo se usan personas con similitud mayor que 0.</p>
+      <p class="instrucciones">La predicción de una planta es: tu promedio + suma(similitud × ajustada del vecino) / suma(|similitud|), con un mínimo de 1 y un máximo de 5. Se usan hasta 5 vecinos que calificaron esa planta.</p>
+      <p class="instrucciones">Si todavía no hay personas parecidas, se usa el método por categorías: cada categoría vale 2 si la elegiste, más la suma de (calificación - 3) de las plantas que calificaste en ella. El puntaje de una planta es la suma de las afinidades de sus categorías.</p>
+      <div id="recuadro-metodo" class="recuadro-accuracy"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>2. Calificaciones de las plantas</h2>
+      <p class="instrucciones">El promedio incluye a los usuarios simulados y a tu calificación.</p>
+      <div id="tabla-calificaciones"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>3. Similitud con otros usuarios</h2>
+      <p class="instrucciones">Similitud del coseno ajustado entre tú y cada usuario simulado. Un vecino usado aportó a alguna predicción de tus recomendaciones.</p>
+      <div id="tabla-similitudes"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>4. Ejemplo con números</h2>
+      <p class="instrucciones">Cálculo de la primera recomendación de tu lista.</p>
+      <div id="contenido-ejemplo"></div>
+    </section>
+  </div>
+
+  <div id="pantalla-acerca" hidden>
+    <section class="tarjeta">
+      <h2>1. Acerca del proyecto</h2>
+      <p class="instrucciones">Datos generales del sitio.</p>
+      <div id="tabla-proyecto"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>2. Autores</h2>
+      <p class="instrucciones">Integrantes del equipo.</p>
+      <div id="tabla-autores"></div>
+    </section>
+  </div>
+
+  <div class="fila-botones">
+    <button type="button" class="boton" id="boton-cerrar" hidden>Cerrar sesión</button>
+    <button type="button" class="boton" id="boton-reiniciar">Reiniciar datos</button>
+  </div>
+
+</main>
+
+<script>
+const NOMBRE_SITIO = "VerdeRecomienda";
+const MATERIA = "Nombre de la materia";
+const TEMATICA = "Plantas";
+const TAREA = "Tarea 12";
+const AUTORES = ["Nombre del integrante 1", "Nombre del integrante 2", "Nombre del integrante 3"];
+const CLAVE = "recomendador_plantas";
+
+const SU = "Suculentas";
+const CA = "Cactus";
+const IN = "De interior";
+const EX = "De exterior";
+const AR = "Aromáticas";
+const FL = "Con flor";
+const PU = "Purificadoras de aire";
+const FA = "Fáciles de cuidar";
+const CATEGORIAS = [SU, CA, IN, EX, AR, FL, PU, FA];
+const PANTALLAS = ["registro", "catalogo", "recomendaciones", "perfil", "metodo", "acerca"];
+
+function crearPlanta(id, nombre, nombreCientifico, descripcion, precio, categorias, luz, riego, dificultad, seguraParaMascotas) {
+  return {
+    id: id,
+    nombre: nombre,
+    nombreCientifico: nombreCientifico,
+    imagen: "",
+    descripcion: descripcion,
+    precio: precio,
+    categorias: categorias,
+    luz: luz,
+    riego: riego,
+    dificultad: dificultad,
+    seguraParaMascotas: seguraParaMascotas
+  };
+}
+
+const PLANTAS = [
+  crearPlanta(1, "Aloe vera", "Aloe vera", "Suculenta de hojas carnosas con gel que se usa para la piel.", 80, [SU, IN, FA], "Luz brillante", "Poco", "Fácil", false),
+  crearPlanta(2, "Echeveria", "Echeveria elegans", "Roseta compacta de hojas azuladas, muy decorativa.", 50, [SU, IN], "Luz brillante", "Poco", "Media", true),
+  crearPlanta(3, "Planta de jade", "Crassula ovata", "Suculenta de tallos gruesos que vive muchos años.", 90, [SU, IN, FA], "Luz brillante", "Poco", "Fácil", false),
+  crearPlanta(4, "Haworthia", "Haworthiopsis attenuata", "Roseta pequeña con rayas blancas que tolera poca luz.", 60, [SU, IN, FA], "Luz media", "Poco", "Fácil", true),
+  crearPlanta(5, "Cola de burro", "Sedum morganianum", "Suculenta colgante de tallos largos con hojas redondeadas.", 120, [SU, IN], "Luz brillante", "Poco", "Media", true),
+  crearPlanta(6, "Kalanchoe", "Kalanchoe blossfeldiana", "Suculenta que da racimos de flores de colores vivos.", 70, [SU, FL, IN], "Luz brillante", "Poco", "Fácil", false),
+  crearPlanta(7, "Lengua de suegra", "Dracaena trifasciata", "Hojas rígidas y erguidas, casi no necesita atención.", 120, [IN, PU, FA], "Luz media", "Poco", "Fácil", false),
+  crearPlanta(8, "Cactus de Navidad", "Schlumbergera truncata", "Cactus de tallos colgantes que florece en invierno.", 110, [CA, FL, IN], "Luz media", "Moderado", "Media", true),
+  crearPlanta(9, "Nopal", "Opuntia ficus-indica", "Cactus de pencas planas, resistente al sol y a la sequía.", 60, [CA, EX], "Sol directo", "Poco", "Fácil", true),
+  crearPlanta(10, "Cactus barril de oro", "Echinocactus grusonii", "Cactus esférico con espinas doradas.", 180, [CA, EX], "Sol directo", "Poco", "Media", true),
+  crearPlanta(11, "Orejas de conejo", "Opuntia microdasys", "Cactus de pencas pequeñas con puntitos amarillos.", 70, [CA, EX], "Sol directo", "Poco", "Fácil", true),
+  crearPlanta(12, "Cabeza de viejo", "Cephalocereus senilis", "Cactus columnar cubierto de pelos blancos largos.", 150, [CA, EX], "Sol directo", "Poco", "Media", true),
+  crearPlanta(13, "Cactus luna", "Gymnocalycium mihanovichii", "Cactus pequeño que se injerta con una bolita de colores.", 55, [CA, IN], "Luz brillante", "Poco", "Media", true),
+  crearPlanta(14, "Mammillaria", "Mammillaria elongata", "Cactus pequeño con muchos tallos delgados y espinas suaves.", 45, [CA, IN, FA], "Luz brillante", "Poco", "Fácil", true),
+  crearPlanta(15, "Rebutia", "Rebutia minuscula", "Cactus redondo que se llena de flores rojas en primavera.", 60, [CA, FL], "Luz brillante", "Poco", "Media", true),
+  crearPlanta(16, "Potos", "Epipremnum aureum", "Enredadera de hojas verdes con manchas amarillas.", 90, [IN, PU, FA], "Luz media", "Moderado", "Fácil", false),
+  crearPlanta(17, "Monstera", "Monstera deliciosa", "Hojas grandes con cortes y agujeros, muy popular.", 350, [IN, PU], "Luz brillante", "Moderado", "Media", false),
+  crearPlanta(18, "Ficus lira", "Ficus lyrata", "Árbol de interior de hojas grandes en forma de violín.", 450, [IN], "Luz brillante", "Moderado", "Difícil", false),
+  crearPlanta(19, "Cinta", "Chlorophytum comosum", "Hojas largas y arqueadas que producen hijuelos colgantes.", 70, [IN, PU, FA], "Luz media", "Moderado", "Fácil", true),
+  crearPlanta(20, "Helecho de Boston", "Nephrolepis exaltata", "Helecho de frondas largas que necesita humedad.", 100, [IN, PU], "Luz media", "Frecuente", "Media", true),
+  crearPlanta(21, "Palma areca", "Dypsis lutescens", "Palma de hojas plumosas que da un aire tropical.", 280, [IN, PU], "Luz brillante", "Moderado", "Media", true),
+  crearPlanta(22, "Zamioculca", "Zamioculcas zamiifolia", "Hojas brillantes que aguantan poca luz y poco riego.", 250, [IN, FA, PU], "Poca luz", "Poco", "Fácil", false),
+  crearPlanta(23, "Lirio de la paz", "Spathiphyllum wallisii", "Hojas oscuras y flores blancas en forma de cuchara.", 130, [IN, FL, PU], "Luz media", "Moderado", "Fácil", false),
+  crearPlanta(24, "Calathea orbifolia", "Goeppertia orbifolia", "Hojas redondas y anchas con rayas plateadas.", 220, [IN], "Luz media", "Frecuente", "Difícil", true),
+  crearPlanta(25, "Planta de hule", "Ficus elastica", "Hojas grandes, gruesas y brillantes de color oscuro.", 200, [IN, PU], "Luz brillante", "Moderado", "Fácil", false),
+  crearPlanta(26, "Dracaena marginata", "Dracaena marginata", "Tallo delgado con penachos de hojas angostas.", 230, [IN, PU], "Luz media", "Poco", "Fácil", false),
+  crearPlanta(27, "Orquídea mariposa", "Phalaenopsis amabilis", "Orquídea de flores grandes que duran varias semanas.", 300, [IN, FL], "Luz brillante", "Poco", "Media", true),
+  crearPlanta(28, "Aglaonema", "Aglaonema commutatum", "Hojas con manchas plateadas que tolera poca luz.", 150, [IN, PU], "Poca luz", "Moderado", "Fácil", false),
+  crearPlanta(29, "Hiedra", "Hedera helix", "Enredadera de hojas lobuladas para colgar o trepar.", 60, [IN, PU], "Luz media", "Moderado", "Fácil", false),
+  crearPlanta(30, "Peperomia", "Peperomia obtusifolia", "Hojas carnosas y brillantes, de crecimiento compacto.", 85, [IN, FA], "Luz media", "Poco", "Fácil", true),
+  crearPlanta(31, "Planta de la oración", "Maranta leuconeura", "Hojas con dibujos que se doblan hacia arriba de noche.", 110, [IN], "Luz media", "Frecuente", "Media", true),
+  crearPlanta(32, "Albahaca", "Ocimum basilicum", "Hierba de cocina de hojas verdes y olor intenso.", 35, [AR, EX], "Sol directo", "Frecuente", "Fácil", true),
+  crearPlanta(33, "Hierbabuena", "Mentha spicata", "Hierba fresca para tés y bebidas que crece rápido.", 30, [AR, EX], "Luz brillante", "Frecuente", "Fácil", false),
+  crearPlanta(34, "Romero", "Salvia rosmarinus", "Arbusto aromático de hojas en forma de aguja.", 50, [AR, EX, FA], "Sol directo", "Poco", "Fácil", true),
+  crearPlanta(35, "Lavanda", "Lavandula angustifolia", "Arbusto de flores moradas y aroma relajante.", 60, [AR, FL, EX], "Sol directo", "Poco", "Media", false),
+  crearPlanta(36, "Tomillo", "Thymus vulgaris", "Hierba baja de hojas diminutas muy usada en guisos.", 35, [AR, EX, FA], "Sol directo", "Poco", "Fácil", true),
+  crearPlanta(37, "Orégano", "Origanum vulgare", "Hierba de cocina resistente que prefiere el sol.", 30, [AR, EX, FA], "Sol directo", "Poco", "Fácil", false),
+  crearPlanta(38, "Cilantro", "Coriandrum sativum", "Hierba de hojas delgadas que se cosecha pronto.", 25, [AR], "Luz brillante", "Frecuente", "Media", true),
+  crearPlanta(39, "Perejil", "Petroselinum crispum", "Hierba de hojas rizadas o lisas para la cocina diaria.", 25, [AR], "Luz brillante", "Moderado", "Fácil", false),
+  crearPlanta(40, "Salvia", "Salvia officinalis", "Arbusto de hojas aterciopeladas y verde grisáceo.", 45, [AR, EX], "Sol directo", "Poco", "Fácil", true),
+  crearPlanta(41, "Geranio", "Pelargonium hortorum", "Flores en racimos rojos, rosas o blancos todo el año.", 55, [FL, EX], "Sol directo", "Moderado", "Fácil", false),
+  crearPlanta(42, "Rosa", "Rosa × hybrida", "Arbusto con flores grandes y perfumadas.", 120, [FL, EX], "Sol directo", "Frecuente", "Media", true),
+  crearPlanta(43, "Bugambilia", "Bougainvillea glabra", "Trepadora cubierta de brácteas rosas o moradas.", 150, [FL, EX], "Sol directo", "Moderado", "Fácil", true),
+  crearPlanta(44, "Petunia", "Petunia × hybrida", "Flores en forma de trompeta ideales para macetas colgantes.", 40, [FL, EX], "Sol directo", "Moderado", "Fácil", true),
+  crearPlanta(45, "Gerbera", "Gerbera jamesonii", "Flor tipo margarita de colores muy intensos.", 60, [FL, EX], "Sol directo", "Moderado", "Media", true),
+  crearPlanta(46, "Begonia", "Begonia semperflorens", "Flores pequeñas casi todo el año y hojas carnosas.", 70, [FL, IN], "Luz brillante", "Moderado", "Media", false),
+  crearPlanta(47, "Azalea", "Rhododendron simsii", "Arbusto que se cubre de flores rosas en temporada.", 200, [FL, EX], "Luz media", "Frecuente", "Difícil", false),
+  crearPlanta(48, "Cempasúchil", "Tagetes erecta", "Flor naranja intensa típica del Día de Muertos.", 40, [FL, EX], "Sol directo", "Moderado", "Fácil", false),
+  crearPlanta(49, "Hortensia", "Hydrangea macrophylla", "Arbusto de grandes bolas de flores azules o rosas.", 250, [FL, EX], "Luz media", "Frecuente", "Media", false),
+  crearPlanta(50, "Jazmín", "Jasminum polyanthum", "Trepadora de flores blancas muy aromáticas.", 130, [FL, EX, AR], "Sol directo", "Moderado", "Media", true)
+];
+
+const USUARIOS = [
+  { id: 1, nombre: "Ana", perfil: "Amante de los cactus" },
+  { id: 2, nombre: "Bruno", perfil: "Dueño de mascotas" },
+  { id: 3, nombre: "Carla", perfil: "Cocinera que busca aromáticas" },
+  { id: 4, nombre: "Diego", perfil: "Principiante de interior" },
+  { id: 5, nombre: "Elena", perfil: "Jardinera de exterior" },
+  { id: 6, nombre: "Fabiola", perfil: "Coleccionista de flores" },
+  { id: 7, nombre: "Gael", perfil: "Fan de suculentas y cactus" },
+  { id: 8, nombre: "Hilda", perfil: "Busca purificar el aire" },
+  { id: 9, nombre: "Iván", perfil: "Huerto de aromáticas" },
+  { id: 10, nombre: "Julia", perfil: "Dueña de gatos y amante de flores" },
+  { id: 11, nombre: "Kevin", perfil: "Poco tiempo, plantas fáciles" },
+  { id: 12, nombre: "Laura", perfil: "Gustos variados" }
+];
+
+const CALIFICACIONES = {
+  1: { 1: 5, 2: 4, 3: 3, 4: 4, 5: 4, 7: 3, 8: 5, 9: 5, 10: 5, 11: 4, 12: 5, 13: 4, 14: 5, 15: 4, 17: 2, 18: 1, 22: 2, 32: 3, 41: 2 },
+  2: { 1: 2, 2: 4, 4: 5, 5: 5, 7: 1, 8: 4, 9: 3, 11: 3, 16: 1, 17: 2, 19: 5, 20: 5, 21: 5, 24: 4, 27: 4, 30: 5, 31: 4, 36: 4, 38: 4, 40: 4, 42: 4, 43: 4, 45: 5 },
+  3: { 1: 4, 7: 3, 12: 1, 16: 3, 17: 2, 19: 4, 22: 3, 32: 5, 33: 4, 34: 5, 35: 3, 36: 5, 37: 5, 38: 5, 39: 4, 40: 4, 41: 2, 42: 3, 43: 2, 50: 3 },
+  4: { 1: 4, 3: 4, 4: 4, 7: 5, 10: 2, 14: 3, 16: 5, 17: 3, 18: 2, 19: 4, 20: 2, 22: 5, 23: 3, 24: 1, 25: 4, 28: 4, 29: 4, 30: 4, 31: 2, 34: 3 },
+  5: { 8: 2, 9: 4, 10: 3, 12: 3, 17: 1, 18: 2, 27: 2, 32: 3, 33: 3, 34: 4, 35: 5, 36: 3, 41: 5, 42: 5, 43: 5, 44: 4, 45: 4, 47: 4, 48: 4, 49: 5, 50: 4 },
+  6: { 3: 2, 6: 4, 8: 5, 10: 1, 15: 4, 17: 3, 22: 2, 23: 5, 27: 5, 35: 4, 37: 1, 41: 4, 42: 5, 43: 4, 44: 4, 45: 5, 46: 5, 47: 5, 48: 3, 49: 5, 50: 5 },
+  7: { 1: 5, 2: 5, 3: 4, 4: 5, 5: 4, 6: 3, 7: 4, 8: 4, 9: 4, 10: 5, 11: 3, 12: 4, 13: 5, 14: 4, 15: 3, 16: 2, 21: 2, 33: 1, 49: 2 },
+  8: { 3: 3, 7: 5, 10: 1, 14: 2, 16: 5, 17: 5, 18: 5, 19: 4, 20: 4, 21: 4, 22: 4, 23: 5, 24: 3, 25: 5, 26: 4, 28: 4, 29: 5, 30: 3, 32: 3, 36: 2, 41: 2 },
+  9: { 7: 2, 8: 2, 9: 4, 10: 4, 11: 3, 16: 2, 17: 1, 32: 5, 33: 4, 34: 5, 35: 4, 36: 4, 37: 4, 38: 3, 40: 5, 41: 3, 42: 4, 43: 4, 44: 3, 49: 3 },
+  10: { 2: 3, 6: 1, 7: 1, 8: 5, 15: 5, 19: 4, 20: 4, 21: 4, 24: 5, 27: 5, 30: 4, 31: 4, 38: 4, 41: 2, 42: 5, 43: 5, 44: 4, 45: 5, 46: 2, 47: 2, 49: 2, 50: 5 },
+  11: { 1: 4, 2: 3, 3: 5, 4: 5, 5: 3, 6: 3, 7: 5, 12: 2, 14: 4, 16: 4, 19: 5, 22: 5, 23: 4, 28: 3, 29: 3, 30: 4, 34: 4, 36: 3, 37: 3, 42: 1 },
+  12: { 2: 4, 6: 4, 8: 3, 9: 2, 14: 2, 16: 4, 17: 5, 18: 4, 20: 3, 23: 4, 27: 4, 29: 3, 32: 5, 34: 4, 35: 4, 38: 3, 41: 3, 43: 5, 45: 3, 47: 4, 49: 2 }
+};
+
+const PROM_USUARIOS = {};
+let usuario = null;
+let pantalla = "registro";
+let filtro = "Todas";
+let estado = {};
+
+function buscarPlanta(id) {
+  for (const planta of PLANTAS) {
+    if (planta.id === id) {
+      return planta;
+    }
+  }
+  return null;
+}
+
+function formato(numero) {
+  return Number(numero).toFixed(2);
+}
+
+function textoPromedio(info) {
+  if (info.cantidad > 0) {
+    return formato(info.promedio);
+  }
+  return "Sin calificaciones";
+}
+
+function crear(etiqueta, texto, clase) {
+  const elemento = document.createElement(etiqueta);
+  if (texto !== undefined && texto !== null) {
+    elemento.textContent = texto;
+  }
+  if (clase) {
+    elemento.className = clase;
+  }
+  return elemento;
+}
+
+function crearTabla(contenedor, columnas, clase, desplazable) {
+  const envoltura = crear("div", null, desplazable ? "contenedor-tabla desplazable" : "contenedor-tabla");
+  const tabla = crear("table", null, clase);
+  if (columnas.length > 0) {
+    const encabezado = crear("thead");
+    const fila = crear("tr");
+    for (const columna of columnas) {
+      fila.appendChild(crear("th", columna));
+    }
+    encabezado.appendChild(fila);
+    tabla.appendChild(encabezado);
+  }
+  const cuerpo = crear("tbody");
+  tabla.appendChild(cuerpo);
+  envoltura.appendChild(tabla);
+  contenedor.appendChild(envoltura);
+  return cuerpo;
+}
+
+function agregarFila(cuerpo, valores) {
+  const fila = crear("tr");
+  for (const valor of valores) {
+    fila.appendChild(crear("td", valor));
+  }
+  cuerpo.appendChild(fila);
+}
+
+function agregarFilaVacia(cuerpo, columnas, texto) {
+  const fila = crear("tr");
+  const celda = crear("td", texto);
+  celda.colSpan = columnas;
+  fila.appendChild(celda);
+  cuerpo.appendChild(fila);
+}
+
+function calcularPromedioUsuario(calificaciones) {
+  let suma = 0;
+  let cantidad = 0;
+  for (const id in calificaciones) {
+    suma += calificaciones[id];
+    cantidad++;
+  }
+  if (cantidad === 0) {
+    return 0;
+  }
+  return suma / cantidad;
+}
+
+function calcularSimilitud(califsA, promedioA, califsB, promedioB) {
+  let comunes = 0;
+  let numerador = 0;
+  let sumaA = 0;
+  let sumaB = 0;
+  for (const id in califsA) {
+    if (califsB[id] !== undefined) {
+      const ajustadaA = califsA[id] - promedioA;
+      const ajustadaB = califsB[id] - promedioB;
+      comunes++;
+      numerador += ajustadaA * ajustadaB;
+      sumaA += ajustadaA * ajustadaA;
+      sumaB += ajustadaB * ajustadaB;
+    }
+  }
+  if (comunes < 3 || sumaA < 0.000001 || sumaB < 0.000001) {
+    return { similitud: 0, comunes: comunes };
+  }
+  let similitud = numerador / (Math.sqrt(sumaA) * Math.sqrt(sumaB));
+  if (!isFinite(similitud)) {
+    similitud = 0;
+  }
+  similitud = Math.max(-1, Math.min(1, similitud));
+  return { similitud: similitud, comunes: comunes };
+}
+
+function calcularSimilitudes() {
+  const lista = [];
+  for (const otro of USUARIOS) {
+    const resultado = calcularSimilitud(usuario.calificaciones, estado.promUsuario, CALIFICACIONES[otro.id], PROM_USUARIOS[otro.id]);
+    lista.push({
+      id: otro.id,
+      nombre: otro.nombre,
+      perfil: otro.perfil,
+      comunes: resultado.comunes,
+      similitud: resultado.similitud,
+      usado: false
+    });
+  }
+  return lista;
+}
+
+function calcularPromediosPlantas() {
+  const mapa = {};
+  for (const planta of PLANTAS) {
+    let suma = 0;
+    let cantidad = 0;
+    for (const id in CALIFICACIONES) {
+      const puntaje = CALIFICACIONES[id][planta.id];
+      if (puntaje !== undefined) {
+        suma += puntaje;
+        cantidad++;
+      }
+    }
+    const propia = usuario.calificaciones[planta.id];
+    if (propia !== undefined) {
+      suma += propia;
+      cantidad++;
+    }
+    mapa[planta.id] = { promedio: cantidad > 0 ? suma / cantidad : 0, cantidad: cantidad };
+  }
+  return mapa;
+}
+
+function calcularAfinidades() {
+  const afinidades = {};
+  for (const categoria of CATEGORIAS) {
+    afinidades[categoria] = 0;
+  }
+  for (const categoria of usuario.categorias) {
+    afinidades[categoria] += 2;
+  }
+  for (const id in usuario.calificaciones) {
+    const planta = buscarPlanta(Number(id));
+    if (planta) {
+      for (const categoria of planta.categorias) {
+        afinidades[categoria] += usuario.calificaciones[id] - 3;
+      }
+    }
+  }
+  return afinidades;
+}
+
+function compararRecomendaciones(a, b) {
+  if (b.valor !== a.valor) {
+    return b.valor - a.valor;
+  }
+  const promedioA = estado.promedios[a.planta.id].promedio;
+  const promedioB = estado.promedios[b.planta.id].promedio;
+  if (promedioB !== promedioA) {
+    return promedioB - promedioA;
+  }
+  return a.planta.id - b.planta.id;
+}
+
+function predecirPuntaje(plantaId) {
+  const candidatos = [];
+  for (const otro of estado.similitudes) {
+    if (otro.similitud > 0 && CALIFICACIONES[otro.id][plantaId] !== undefined) {
+      candidatos.push(otro);
+    }
+  }
+  if (candidatos.length === 0) {
+    return null;
+  }
+  candidatos.sort(function (a, b) {
+    if (b.similitud !== a.similitud) {
+      return b.similitud - a.similitud;
+    }
+    return a.id - b.id;
+  });
+  const vecinos = [];
+  let suma = 0;
+  let pesos = 0;
+  for (let i = 0; i < candidatos.length && i < 5; i++) {
+    const vecino = candidatos[i];
+    const calificacion = CALIFICACIONES[vecino.id][plantaId];
+    const promedio = PROM_USUARIOS[vecino.id];
+    const ajustada = calificacion - promedio;
+    suma += vecino.similitud * ajustada;
+    pesos += Math.abs(vecino.similitud);
+    vecinos.push({
+      id: vecino.id,
+      nombre: vecino.nombre,
+      similitud: vecino.similitud,
+      calificacion: calificacion,
+      promedio: promedio,
+      ajustada: ajustada
+    });
+  }
+  if (pesos === 0) {
+    return null;
+  }
+  const bruta = estado.promUsuario + suma / pesos;
+  if (!isFinite(bruta)) {
+    return null;
+  }
+  const prediccion = Math.max(1, Math.min(5, bruta));
+  return { prediccion: prediccion, bruta: bruta, suma: suma, pesos: pesos, vecinos: vecinos };
+}
+
+function recomendarPorCategorias() {
+  const lista = [];
+  for (const planta of PLANTAS) {
+    if (usuario.calificaciones[planta.id] === undefined) {
+      let puntaje = 0;
+      for (const categoria of planta.categorias) {
+        puntaje += estado.afinidades[categoria];
+      }
+      lista.push({ planta: planta, valor: puntaje, motivo: "Por tus categorías", detalle: null });
+    }
+  }
+  lista.sort(compararRecomendaciones);
+  return lista;
+}
+
+function recomendar() {
+  const predichas = [];
+  for (const planta of PLANTAS) {
+    if (usuario.calificaciones[planta.id] === undefined) {
+      const resultado = predecirPuntaje(planta.id);
+      if (resultado) {
+        predichas.push({ planta: planta, valor: resultado.prediccion, motivo: "Por usuarios parecidos", detalle: resultado });
+      }
+    }
+  }
+  predichas.sort(compararRecomendaciones);
+  const lista = predichas.slice(0, 10);
+  const porCategorias = recomendarPorCategorias();
+  for (const item of porCategorias) {
+    if (lista.length >= 10) {
+      break;
+    }
+    let repetida = false;
+    for (const existente of lista) {
+      if (existente.planta.id === item.planta.id) {
+        repetida = true;
+      }
+    }
+    if (!repetida) {
+      lista.push(item);
+    }
+  }
+  for (const item of lista) {
+    if (item.detalle) {
+      for (const vecino of item.detalle.vecinos) {
+        for (const fila of estado.similitudes) {
+          if (fila.id === vecino.id) {
+            fila.usado = true;
+          }
+        }
+      }
+    }
+  }
+  return lista;
+}
+
+function recalcular() {
+  estado.promedios = calcularPromediosPlantas();
+  estado.promUsuario = calcularPromedioUsuario(usuario.calificaciones);
+  estado.similitudes = calcularSimilitudes();
+  estado.afinidades = calcularAfinidades();
+  estado.recomendaciones = recomendar();
+}
+
+function cargarUsuarioGuardado() {
+  try {
+    const texto = localStorage.getItem(CLAVE);
+    if (texto === null) {
+      return null;
+    }
+    const datos = JSON.parse(texto);
+    if (!datos || typeof datos.nombre !== "string" || !Array.isArray(datos.categorias) || !Array.isArray(datos.historial) || typeof datos.calificaciones !== "object" || datos.calificaciones === null || Array.isArray(datos.calificaciones)) {
+      throw new Error("Datos dañados");
+    }
+    const categorias = [];
+    for (const categoria of datos.categorias) {
+      if (CATEGORIAS.indexOf(categoria) !== -1 && categorias.indexOf(categoria) === -1) {
+        categorias.push(categoria);
+      }
+    }
+    const calificaciones = {};
+    for (const id in datos.calificaciones) {
+      const puntaje = Number(datos.calificaciones[id]);
+      if (buscarPlanta(Number(id)) && Number.isInteger(puntaje) && puntaje >= 1 && puntaje <= 5) {
+        calificaciones[id] = puntaje;
+      }
+    }
+    const historial = [];
+    for (const entrada of datos.historial) {
+      if (entrada && typeof entrada.accion === "string" && buscarPlanta(entrada.plantaId)) {
+        historial.push({ accion: entrada.accion, plantaId: entrada.plantaId });
+      }
+    }
+    const nombre = datos.nombre.trim().slice(0, 30);
+    if (nombre === "" || categorias.length < 2) {
+      throw new Error("Datos incompletos");
+    }
+    return { nombre: nombre, categorias: categorias, calificaciones: calificaciones, historial: historial };
+  } catch (error) {
+    try {
+      localStorage.removeItem(CLAVE);
+    } catch (error2) {
+    }
+    return null;
+  }
+}
+
+function guardarDatos() {
+  try {
+    if (usuario === null) {
+      localStorage.removeItem(CLAVE);
+    } else {
+      localStorage.setItem(CLAVE, JSON.stringify(usuario));
+    }
+  } catch (error) {
+  }
+}
+
+function actualizar() {
+  const posicion = window.scrollY;
+  guardarDatos();
+  if (usuario !== null) {
+    recalcular();
+  }
+  dibujar();
+  window.scrollTo(0, posicion);
+}
+
+function registrarHistorial(accion, plantaId) {
+  usuario.historial.push({ accion: accion, plantaId: plantaId });
+}
+
+function verPlanta(id) {
+  if (!buscarPlanta(id)) {
+    return;
+  }
+  if (usuario.calificaciones[id] === undefined) {
+    usuario.calificaciones[id] = 3;
+  }
+  registrarHistorial("Ver", id);
+  actualizar();
+}
+
+function comprarPlanta(id) {
+  if (!buscarPlanta(id)) {
+    return;
+  }
+  const actual = usuario.calificaciones[id];
+  if (actual === undefined || actual < 4) {
+    usuario.calificaciones[id] = 4;
+  }
+  registrarHistorial("Comprar", id);
+  actualizar();
+}
+
+function calificarPlanta(id, valor) {
+  const puntaje = Number(valor);
+  if (!buscarPlanta(id) || !Number.isInteger(puntaje) || puntaje < 1 || puntaje > 5) {
+    return;
+  }
+  usuario.calificaciones[id] = puntaje;
+  registrarHistorial("Calificar con " + puntaje, id);
+  actualizar();
+}
+
+function mostrarErrores(errores) {
+  const panel = document.getElementById("errores-registro");
+  panel.textContent = "";
+  panel.appendChild(crear("p", "Revisa lo siguiente:"));
+  const lista = crear("ul");
+  for (const error of errores) {
+    lista.appendChild(crear("li", error));
+  }
+  panel.appendChild(lista);
+  panel.hidden = false;
+}
+
+function limpiarFormulario() {
+  document.getElementById("campo-nombre").value = "";
+  document.getElementById("errores-registro").hidden = true;
+  for (let i = 0; i < CATEGORIAS.length; i++) {
+    document.getElementById("categoria-" + i).checked = false;
+  }
+}
+
+function registrarUsuario() {
+  const nombre = document.getElementById("campo-nombre").value.trim();
+  const elegidas = [];
+  for (let i = 0; i < CATEGORIAS.length; i++) {
+    if (document.getElementById("categoria-" + i).checked) {
+      elegidas.push(CATEGORIAS[i]);
+    }
+  }
+  const errores = [];
+  if (nombre === "") {
+    errores.push("Escribe tu nombre.");
+  }
+  if (nombre.length > 30) {
+    errores.push("El nombre puede tener máximo 30 caracteres.");
+  }
+  if (elegidas.length < 2) {
+    errores.push("Elige al menos 2 categorías favoritas.");
+  }
+  if (errores.length > 0) {
+    mostrarErrores(errores);
+    return;
+  }
+  usuario = { nombre: nombre, categorias: elegidas, calificaciones: {}, historial: [] };
+  pantalla = "recomendaciones";
+  limpiarFormulario();
+  actualizar();
+  window.scrollTo(0, 0);
+}
+
+function cerrarSesion() {
+  usuario = null;
+  pantalla = "registro";
+  limpiarFormulario();
+  actualizar();
+  window.scrollTo(0, 0);
+}
+
+function reiniciarDatos() {
+  try {
+    localStorage.removeItem(CLAVE);
+  } catch (error) {
+  }
+  cerrarSesion();
+}
+
+function celdaImagen(planta) {
+  const celda = crear("td");
+  if (planta.imagen === "") {
+    celda.appendChild(crear("div", planta.nombre, "sin-foto"));
+    return celda;
+  }
+  const imagen = document.createElement("img");
+  imagen.className = "foto";
+  imagen.alt = planta.nombre;
+  imagen.onerror = function () {
+    if (imagen.parentNode) {
+      imagen.parentNode.replaceChild(crear("div", planta.nombre, "sin-foto"), imagen);
+    }
+  };
+  imagen.src = planta.imagen;
+  celda.appendChild(imagen);
+  return celda;
+}
+
+function celdaPlanta(planta) {
+  const celda = crear("td");
+  celda.appendChild(crear("strong", planta.nombre));
+  celda.appendChild(crear("div", planta.nombreCientifico));
+  celda.appendChild(crear("div", planta.descripcion));
+  celda.appendChild(crear("div", "Luz: " + planta.luz + ". Riego: " + planta.riego + ". Dificultad: " + planta.dificultad + "."));
+  celda.appendChild(crear("div", planta.seguraParaMascotas ? "Segura para mascotas" : "No segura para mascotas"));
+  return celda;
+}
+
+function celdaAcciones(planta) {
+  const celda = crear("td");
+  const actual = usuario.calificaciones[planta.id];
+  celda.appendChild(crear("div", actual !== undefined ? "Tu calificación: " + actual : "Sin calificar"));
+  const botonVer = crear("button", "Ver", "boton");
+  botonVer.type = "button";
+  botonVer.addEventListener("click", function () {
+    verPlanta(planta.id);
+  });
+  const botonComprar = crear("button", "Comprar", "boton");
+  botonComprar.type = "button";
+  botonComprar.addEventListener("click", function () {
+    comprarPlanta(planta.id);
+  });
+  const selector = crear("select");
+  selector.setAttribute("aria-label", "Calificación para " + planta.nombre);
+  for (let valor = 1; valor <= 5; valor++) {
+    const opcion = crear("option", String(valor));
+    opcion.value = String(valor);
+    selector.appendChild(opcion);
+  }
+  selector.value = actual !== undefined ? String(actual) : "3";
+  const botonCalificar = crear("button", "Calificar", "boton");
+  botonCalificar.type = "button";
+  botonCalificar.addEventListener("click", function () {
+    calificarPlanta(planta.id, selector.value);
+  });
+  celda.appendChild(botonVer);
+  celda.appendChild(document.createTextNode(" "));
+  celda.appendChild(botonComprar);
+  celda.appendChild(document.createTextNode(" "));
+  celda.appendChild(selector);
+  celda.appendChild(document.createTextNode(" "));
+  celda.appendChild(botonCalificar);
+  return celda;
+}
+
+function mostrarCatalogo() {
+  const contenedor = document.getElementById("tabla-catalogo");
+  contenedor.textContent = "";
+  const columnas = ["Imagen", "Planta", "Precio (mxn)", "Categorías", "Promedio", "Acciones"];
+  const cuerpo = crearTabla(contenedor, columnas, "", false);
+  let mostradas = 0;
+  for (const planta of PLANTAS) {
+    if (filtro !== "Todas" && planta.categorias.indexOf(filtro) === -1) {
+      continue;
+    }
+    const fila = crear("tr");
+    fila.appendChild(celdaImagen(planta));
+    fila.appendChild(celdaPlanta(planta));
+    fila.appendChild(crear("td", formato(planta.precio)));
+    fila.appendChild(crear("td", planta.categorias.join(", ")));
+    fila.appendChild(crear("td", textoPromedio(estado.promedios[planta.id])));
+    fila.appendChild(celdaAcciones(planta));
+    cuerpo.appendChild(fila);
+    mostradas++;
+  }
+  if (mostradas === 0) {
+    agregarFilaVacia(cuerpo, columnas.length, "No hay plantas en esta categoría.");
+  }
+}
+
+function mostrarRecomendaciones() {
+  const contenedor = document.getElementById("tabla-recomendaciones");
+  contenedor.textContent = "";
+  const columnas = ["Posición", "Planta", "Precio (mxn)", "Puntaje o predicción", "Motivo", "Acciones"];
+  const cuerpo = crearTabla(contenedor, columnas, "", false);
+  if (estado.recomendaciones.length === 0) {
+    agregarFilaVacia(cuerpo, columnas.length, "Ya calificaste todas las plantas.");
+    return;
+  }
+  for (let i = 0; i < estado.recomendaciones.length; i++) {
+    const item = estado.recomendaciones[i];
+    const fila = crear("tr");
+    fila.appendChild(crear("td", String(i + 1)));
+    fila.appendChild(celdaPlanta(item.planta));
+    fila.appendChild(crear("td", formato(item.planta.precio)));
+    fila.appendChild(crear("td", formato(item.valor)));
+    fila.appendChild(crear("td", item.motivo));
+    fila.appendChild(celdaAcciones(item.planta));
+    cuerpo.appendChild(fila);
+  }
+}
+
+function mostrarPerfil() {
+  const datos = document.getElementById("tabla-datos");
+  datos.textContent = "";
+  const cuerpoDatos = crearTabla(datos, [], "tabla-resumen", false);
+  const cantidad = Object.keys(usuario.calificaciones).length;
+  agregarFila(cuerpoDatos, ["Nombre", usuario.nombre]);
+  agregarFila(cuerpoDatos, ["Categorías elegidas", usuario.categorias.join(", ")]);
+  agregarFila(cuerpoDatos, ["Plantas calificadas", String(cantidad)]);
+  agregarFila(cuerpoDatos, ["Promedio de tus calificaciones", cantidad > 0 ? formato(estado.promUsuario) : "Sin calificaciones"]);
+
+  const historial = document.getElementById("tabla-historial");
+  historial.textContent = "";
+  const cuerpoHistorial = crearTabla(historial, ["N°", "Acción", "Planta"], "", true);
+  if (usuario.historial.length === 0) {
+    agregarFilaVacia(cuerpoHistorial, 3, "Todavía no hay interacciones.");
+  }
+  for (let i = usuario.historial.length - 1; i >= 0; i--) {
+    const entrada = usuario.historial[i];
+    const planta = buscarPlanta(entrada.plantaId);
+    agregarFila(cuerpoHistorial, [String(i + 1), entrada.accion, planta ? planta.nombre : "Planta desconocida"]);
+  }
+
+  const calificadas = document.getElementById("tabla-calificadas");
+  calificadas.textContent = "";
+  const cuerpoCalificadas = crearTabla(calificadas, ["Planta", "Tu calificación"], "", true);
+  let total = 0;
+  for (const planta of PLANTAS) {
+    if (usuario.calificaciones[planta.id] !== undefined) {
+      agregarFila(cuerpoCalificadas, [planta.nombre, String(usuario.calificaciones[planta.id])]);
+      total++;
+    }
+  }
+  if (total === 0) {
+    agregarFilaVacia(cuerpoCalificadas, 2, "Todavía no has calificado plantas.");
+  }
+}
+
+function mostrarEjemplo() {
+  const contenedor = document.getElementById("contenido-ejemplo");
+  contenedor.textContent = "";
+  const primera = estado.recomendaciones[0];
+  if (!primera) {
+    contenedor.appendChild(crear("p", "No hay recomendaciones para mostrar un ejemplo.", "instrucciones"));
+    return;
+  }
+  contenedor.appendChild(crear("p", "Primera recomendación: " + primera.planta.nombre + " (" + primera.motivo + ").", "instrucciones"));
+  if (primera.detalle) {
+    const detalle = primera.detalle;
+    contenedor.appendChild(crear("p", "Tu promedio es " + formato(estado.promUsuario) + ".", "instrucciones"));
+    const cuerpo = crearTabla(contenedor, ["Vecino", "Similitud", "Su calificación", "Su promedio", "Ajustada", "Similitud × ajustada"], "", false);
+    for (const vecino of detalle.vecinos) {
+      agregarFila(cuerpo, [vecino.nombre, formato(vecino.similitud), String(vecino.calificacion), formato(vecino.promedio), formato(vecino.ajustada), formato(vecino.similitud * vecino.ajustada)]);
+    }
+    contenedor.appendChild(crear("p", "Suma de similitud × ajustada = " + formato(detalle.suma) + ". Suma de |similitud| = " + formato(detalle.pesos) + ".", "instrucciones"));
+    contenedor.appendChild(crear("p", "Predicción = " + formato(estado.promUsuario) + " + " + formato(detalle.suma) + " / " + formato(detalle.pesos) + " = " + formato(detalle.bruta) + ". Limitada entre 1 y 5: " + formato(detalle.prediccion) + ".", "recuadro-accuracy"));
+  } else {
+    contenedor.appendChild(crear("p", "Esta planta se recomienda por tus categorías. Su puntaje es la suma de las afinidades de sus categorías.", "instrucciones"));
+    const cuerpo = crearTabla(contenedor, ["Categoría", "Afinidad"], "", false);
+    for (const categoria of primera.planta.categorias) {
+      agregarFila(cuerpo, [categoria, formato(estado.afinidades[categoria])]);
+    }
+    contenedor.appendChild(crear("p", "Puntaje total = " + formato(primera.valor) + ". El promedio general de la planta (" + textoPromedio(estado.promedios[primera.planta.id]) + ") sirve para desempatar.", "recuadro-accuracy"));
+  }
+}
+
+function mostrarMetodo() {
+  let parecidos = 0;
+  for (const fila of estado.similitudes) {
+    if (fila.similitud > 0) {
+      parecidos++;
+    }
+  }
+  const recuadro = document.getElementById("recuadro-metodo");
+  if (parecidos > 0) {
+    recuadro.textContent = "Método actual: coseno ajustado entre usuarios. Hay " + parecidos + " usuario(s) parecidos a ti (similitud mayor que 0), por eso las predicciones usan sus calificaciones. Si faltan recomendaciones para llegar a 10, se completan por categorías.";
+  } else {
+    recuadro.textContent = "Método actual: por categorías. Todavía no hay usuarios parecidos: se necesitan al menos 3 plantas calificadas en común con otro usuario y que tus calificaciones no sean todas iguales.";
+  }
+
+  const calificaciones = document.getElementById("tabla-calificaciones");
+  calificaciones.textContent = "";
+  const cuerpoCalificaciones = crearTabla(calificaciones, ["Planta", "Promedio", "Cantidad de calificaciones", "Tu calificación"], "", true);
+  for (const planta of PLANTAS) {
+    const info = estado.promedios[planta.id];
+    const propia = usuario.calificaciones[planta.id];
+    agregarFila(cuerpoCalificaciones, [planta.nombre, textoPromedio(info), String(info.cantidad), propia !== undefined ? String(propia) : "Sin calificar"]);
+  }
+
+  const similitudes = document.getElementById("tabla-similitudes");
+  similitudes.textContent = "";
+  const cuerpoSimilitudes = crearTabla(similitudes, ["Usuario", "Plantas en común", "Similitud", "¿Vecino usado?"], "", true);
+  const ordenadas = estado.similitudes.slice();
+  ordenadas.sort(function (a, b) {
+    if (b.similitud !== a.similitud) {
+      return b.similitud - a.similitud;
+    }
+    return a.id - b.id;
+  });
+  for (const fila of ordenadas) {
+    agregarFila(cuerpoSimilitudes, [fila.nombre + " (" + fila.perfil + ")", String(fila.comunes), formato(fila.similitud), fila.usado ? "Sí" : "No"]);
+  }
+
+  mostrarEjemplo();
+}
+
+function mostrarAcerca() {
+  const proyecto = document.getElementById("tabla-proyecto");
+  proyecto.textContent = "";
+  const cuerpoProyecto = crearTabla(proyecto, [], "tabla-resumen", false);
+  agregarFila(cuerpoProyecto, ["Nombre del sitio", NOMBRE_SITIO]);
+  agregarFila(cuerpoProyecto, ["Materia", MATERIA]);
+  agregarFila(cuerpoProyecto, ["Tarea", TAREA]);
+  agregarFila(cuerpoProyecto, ["Temática", TEMATICA]);
+
+  const autores = document.getElementById("tabla-autores");
+  autores.textContent = "";
+  const cuerpoAutores = crearTabla(autores, ["N°", "Integrante"], "", false);
+  for (let i = 0; i < AUTORES.length; i++) {
+    agregarFila(cuerpoAutores, [String(i + 1), AUTORES[i]]);
+  }
+}
+
+function dibujar() {
+  const hayUsuario = usuario !== null;
+  if (!hayUsuario) {
+    pantalla = "registro";
+  } else if (pantalla === "registro") {
+    pantalla = "catalogo";
+  }
+  document.getElementById("menu-tarjeta").hidden = !hayUsuario;
+  document.getElementById("boton-cerrar").hidden = !hayUsuario;
+  for (const nombre of PANTALLAS) {
+    document.getElementById("pantalla-" + nombre).hidden = nombre !== pantalla;
+  }
+  const botones = document.querySelectorAll("#menu .boton");
+  for (const boton of botones) {
+    boton.classList.toggle("activo", boton.getAttribute("data-pantalla") === pantalla);
+  }
+  if (hayUsuario) {
+    mostrarCatalogo();
+    mostrarRecomendaciones();
+    mostrarPerfil();
+    mostrarMetodo();
+    mostrarAcerca();
+  }
+}
+
+function construirRegistro() {
+  const lista = document.getElementById("lista-categorias");
+  for (let i = 0; i < CATEGORIAS.length; i++) {
+    const opcion = crear("div", null, "opcion");
+    const casilla = document.createElement("input");
+    casilla.type = "checkbox";
+    casilla.id = "categoria-" + i;
+    casilla.value = CATEGORIAS[i];
+    const etiqueta = crear("label", CATEGORIAS[i]);
+    etiqueta.htmlFor = "categoria-" + i;
+    opcion.appendChild(casilla);
+    opcion.appendChild(etiqueta);
+    lista.appendChild(opcion);
+  }
+  const selector = document.getElementById("filtro-categoria");
+  const todas = crear("option", "Todas");
+  todas.value = "Todas";
+  selector.appendChild(todas);
+  for (const categoria of CATEGORIAS) {
+    const opcion = crear("option", categoria);
+    opcion.value = categoria;
+    selector.appendChild(opcion);
+  }
+}
+
+function conectarEventos() {
+  document.getElementById("boton-entrar").addEventListener("click", registrarUsuario);
+  document.getElementById("boton-cerrar").addEventListener("click", cerrarSesion);
+  document.getElementById("boton-reiniciar").addEventListener("click", reiniciarDatos);
+  document.getElementById("filtro-categoria").addEventListener("change", function (evento) {
+    filtro = evento.target.value;
+    mostrarCatalogo();
+  });
+  const botones = document.querySelectorAll("#menu .boton");
+  for (const boton of botones) {
+    boton.addEventListener("click", function () {
+      pantalla = boton.getAttribute("data-pantalla");
+      dibujar();
+      window.scrollTo(0, 0);
+    });
+  }
+}
+
+function iniciar() {
+  for (const otro of USUARIOS) {
+    PROM_USUARIOS[otro.id] = calcularPromedioUsuario(CALIFICACIONES[otro.id]);
+  }
+  usuario = cargarUsuarioGuardado();
+  construirRegistro();
+  conectarEventos();
+  if (usuario !== null) {
+    pantalla = "recomendaciones";
+    recalcular();
+  }
+  dibujar();
+}
+
+iniciar();
+</script>
+</body>
+</html>
